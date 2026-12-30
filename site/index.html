@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>高考志愿填报智能顾问 · gaokao-advisor</title>
+  <style>
+    :root { --ink:#17212b; --muted:#5b6673; --brand:#1f5fbf; --line:#dce4ee; --soft:#f4f7fb; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif; background:linear-gradient(180deg,#eef4fb 0,#f8fafc 360px,#fff 100%); }
+    main { max-width:920px; margin:0 auto; padding:56px 24px 72px; }
+    .eyebrow { color:var(--brand); font-weight:700; letter-spacing:.08em; font-size:13px; }
+    h1 { font-size:40px; line-height:1.25; margin:10px 0 12px; }
+    .lead { color:var(--muted); font-size:18px; max-width:720px; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:16px; padding:24px 28px; margin-top:24px; box-shadow:0 8px 28px rgba(23,33,43,.06); }
+    h2 { font-size:21px; margin:0 0 10px; }
+    code, pre { font-family:Consolas,"SFMono-Regular",Menlo,monospace; }
+    code { background:var(--soft); border-radius:5px; padding:2px 6px; }
+    pre { background:#0f172a; color:#e6eefb; padding:16px 18px; border-radius:10px; overflow:auto; }
+    .links { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; margin-top:16px; }
+    a.btn { display:block; text-decoration:none; color:var(--ink); border:1px solid var(--line); border-radius:10px; padding:13px 16px; background:#fff; font-weight:600; }
+    a.btn:hover { border-color:var(--brand); background:#f7faff; }
+    .primary { background:var(--brand); color:#fff; border-color:var(--brand); }
+    .primary:hover { background:#174c9e; }
+    .muted { color:var(--muted); font-size:14px; }
+    footer { margin-top:32px; color:var(--muted); font-size:13px; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow">AGENT SKILL · 多 SKILL 协调版</div>
+    <h1>高考志愿填报智能顾问</h1>
+    <p class="lead">先查最新政策，再做决策。这个项目是一个可被 AI Agent 直接加载的 Skill 包，而不是带数据库的独立网页系统；它依靠宿主 Agent 的阅读与联网搜索能力，给出省份政策、位次锚点、专业适配与志愿报告建议。</p>
+
+    <div class="card">
+      <h2>本页面的性质</h2>
+      <p>当前 ECS 上以静态文件形式发布了技能包：可在线浏览说明文档、下载完整压缩包，然后在支持 Agent Skills 的客户端（如 Claude Code、Cursor、DeepSeek Harness 等）中加载使用。所有建议均须以本省教育考试院当年正式政策、招生计划与官方位次为准。</p>
+    </div>
+
+    <div class="card">
+      <h2>安装与使用</h2>
+      <p>下载压缩包并解压后，把 <code>gaokao-advisor</code> 目录放到宿主 Agent 的技能目录，例如：</p>
+      <pre>~/.claude/skills/gaokao-advisor/</pre>
+      <p>确保主文件 <code>SKILL.md</code> 在该目录第一层，然后让 Agent 加载 <code>gaokao-advisor</code> 技能。也可以直接把压缩包解压后的目录作为技能包导入。</p>
+    </div>
+
+    <div class="links">
+      <a class="btn primary" href="gaokao-advisor.zip" download>下载完整技能包 (.zip)</a>
+      <a class="btn" href="SKILL.md">主技能说明 SKILL.md</a>
+      <a class="btn" href="README.md">项目 README</a>
+      <a class="btn" href="config.json">年度配置 config.json</a>
+      <a class="btn" href="skills/adi-assessment/SKILL.md">ADI 专业适配</a>
+      <a class="btn" href="skills/province-score-line/SKILL.md">省份分数线</a>
+      <a class="btn" href="skills/report-generator/SKILL.md">报告生成</a>
+      <a class="btn" href="examples/demo-conversation.md">示例对话</a>
+    </div>
+
+    <div class="card">
+      <h2>三块子能力</h2>
+      <p><strong>ADI 专业适配：</strong>通过问答评估学生的学科兴趣与能力倾向。<br>
+      <strong>省份分数线：</strong>联网检索最新省级政策与一分一段/位次数据，先确认规则再推荐。<br>
+      <strong>报告生成：</strong>把筛选过程整理成冲稳保梯度清晰的志愿报告。</p>
+    </div>
+
+    <footer>来源项目：Zylcyl/gaokao-advisor（MIT）· 部署版本以仓库 main 分支为准 · 请在每年高考季前更新 config.json。</footer>
+  </main>
+</body>
+</html>

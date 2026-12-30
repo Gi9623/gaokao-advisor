@@ -1,0 +1,29 @@
+name: CI/CD - gaokao-advisor
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gaokao-advisor-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: [self-hosted, ecs, gaokao-advisor]
+    timeout-minutes: 15
+    steps:
+      - name: Fetch latest main, validate and deploy
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd /opt/src/gaokao-advisor
+          git remote set-url origin https://ghproxy.net/https://github.com/Gi9623/gaokao-advisor.git
+          git fetch --depth 1 origin main
+          git checkout -B main FETCH_HEAD
+          git reset --hard FETCH_HEAD
+          bash deploy/deploy.sh
