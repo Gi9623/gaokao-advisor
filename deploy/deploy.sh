@@ -2,6 +2,11 @@
 # Validate the Agent Skill package and publish it on the Aliyun ECS host.
 set -euo pipefail
 
+if [ "$(id -u)" != "0" ]; then
+  # GitHub Actions runner runs as the unprivileged "gha" user; re-exec as root.
+  exec sudo -n bash "$0" "$@"
+fi
+
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 APP_ROOT=/opt/gaokao-advisor
 PUB_ROOT=/opt/gaokao-advisor-public
